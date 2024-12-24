@@ -6,26 +6,31 @@
 title: Ecxod\\Symlink\\symlink()
 ---
 
-%%{init: {"flowchart": {"htmlLabels": false}} }%%
+%%{init: {"flowchart": {"htmlLabels": false}, "themeVariables": {"nodeTextAlign": "left"}}}%%
 flowchart TB
     A@{ shape: lean-l, label: "namespace Ecxod\\Symlink" }
     B["`use function Ecxod\Funktionen{logg}`"]
-    A --> B
-
-    subgraph Arrays
-    direction TB
-        chartjs["Array: $chartjs"]
-        dist["Array: $dist"]
-        font["Array: $font"]
-        icons["Array: $icons"]
-        jquery["Array: $jquery"]
-        prismjs["Array: $prismjs"]
-        popperjs["Array: $popperjs"]
-        mathjax["Array: $mathjax"]
-        tinymce["Array: $tinymce"]
-    end
-    B --> Arrays
-
+    A ~~~ B
+    B ~~~ protectedArrays ~~~ protectedStrings
+    protectedArrays["
+        -Array: $chartjs
+        -Array: $dist
+        -Array: $font
+        -Array: $icons
+        -Array: $jquery
+        -Array: $prismjs
+        -Array: $popperjs
+        -Array: $mathjax
+        -Array: $tinymce
+    "]
+    protectedStrings["
+        -string: $workspace
+        -string: $documentroot
+        -string: $doxygenfolder
+        -string: $staticfolder
+        -string: $staticfolder_bs
+        -string: $popperfolder
+    "]
 
 
 ```
