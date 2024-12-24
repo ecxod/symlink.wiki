@@ -38,29 +38,41 @@ flowchart TB
         subgraph MKDIR["create folder"]
             direction TB
 
+            %% hier erzeugen wir einen Baum von Ordner, der notwendig ist um Weitere Links zu setzen.
+
             FUNC1 -- Yes --> FUNC2
             FUNC1{is_dir<br>**doxygenfolder**} -- No --> DOC3([mkdir -p **doxygenfolder**]) --> FUNC2
+
             FUNC2 -- Yes --> DOC5
             FUNC2{is_dir<br>**staticfolder**} -- No --> DOC4([mkdir -p **staticfolder**]) --> DOC5([staticfolder_bs]) --> FUNC10
 
-  
-            FUNC10{**@popperjs**} -- No --> FUNC20([mkdir -p **@popperjs**]) -->  FUNC11
+            FUNC10{is_dir<br>**@popperjs**} -- No --> FUNC20([mkdir -p **@popperjs**]) -->  FUNC11
             FUNC10 -- Yes --> FUNC11
-            FUNC11{**bs**} -- No --> FUNC21([mkdir -p **bs**]) -->  FUNC12
+
+            %% Enthält folgende Links : dist(link), font(link), icons(link)
+            FUNC11{is_dir<br>**bs**} -- No --> FUNC21([mkdir -p **bs**]) -->  FUNC12
             FUNC11 -- Yes --> FUNC12
-            FUNC12{**css**} -- No --> FUNC22([mkdir -p **css**]) -->  FUNC13
+
+            %% css ist ein Ordner (hier werden die /scss rein minimisiert)
+            FUNC12{is_dir<br>**css**} -- No --> FUNC22([mkdir -p **css**]) -->  FUNC13
             FUNC12 -- Yes --> FUNC13
-            FUNC13{**phcss**} -- No --> FUNC23([mkdir -p **phcss**]) -->  FUNC14
+
+            %% phcss ist ein Ordner für css scripte im Format php
+            FUNC13{is_dir<br>**phcss**} -- No --> FUNC23([mkdir -p **phcss**]) -->  FUNC14
             FUNC13 -- Yes --> FUNC14
-            FUNC14{**js**} -- No --> FUNC24([mkdir -p **js**]) -->  FUNC15
+
+            %% Ordner für Javascript inklusive jquery(link)
+            FUNC14{is_dir<br>**js**} -- No --> FUNC24([mkdir -p **js**]) -->  FUNC15
             FUNC14 -- Yes --> FUNC15
-            FUNC15{**img**} -- No --> FUNC25([mkdir -p **img**]) -->  RETURN1@{label: 'return'}
+
+            %% Ordner für Bilder
+            FUNC15{is_dir<br>**img**} -- No --> FUNC25([mkdir -p **img**]) -->  RETURN1@{label: 'return'}
             FUNC15 -- Yes --> RETURN1
        end
 
         MKDIR --> MKLABEL
 
-        subgraph MKLABEL["create folder"]
+        subgraph MKLABEL["create label"]
             direction TB
             %% Unicode-Zeichen „➔“ (U+2794)
             FUNC30{**installed?<br>bootstrap**} -- No --> FUNC40@{label: '$this➔dist'} --> FUNC31
