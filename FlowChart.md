@@ -98,10 +98,20 @@ flowchart TB
        subgraph LINKER ["create links"]
            direction TB
            LINKER2@{label: 'function: create_symlink()'}
-           LINKER2 --> chk51{"$this➔dist"} -- No --> LN1@{label: 'create_symlink:<br>$this➔dist'} --> RETURN3@{label: 'return'}
-           LINKER2 --> chk52{"$this➔font"} -- No --> LN2@{label: 'create_symlink:<br>$this➔font'} --> RETURN3@{label: 'return'}
-           LINKER2 --> chk53{"$this➔icons"} -- No --> LN3@{label: 'create_symlink:<br>$this➔icons'} --> RETURN3@{label: 'return'}
-           LINKER2 --> chk54{"$this➔jquery"} -- No --> LN4@{label: 'create_symlink:<br>$this➔jquery'} --> RETURN3@{label: 'return'}
+
+           LINKER2 --> chk54{"$this➔jquery"} -- No --> LN4@{label: 'create_symlink:<br>$this➔jquery'} --> chk51
+                       chk54 -- Yes --> chk51
+           
+           %% bootstrap
+                       chk51{"$this➔dist"} -- No --> LN1@{label: 'create_symlink:<br>$this➔dist'} --> chk52
+                       chk51 -- Yes --> chk52
+
+           %% bootstrap-icons
+                       chk52{"$this➔font"} -- No --> LN2@{label: 'create_symlink:<br>$this➔font'} --> chk53 
+                       chk52 -- Yes --> chk53 
+                       chk53{"$this➔icons"} -- No --> LN3@{label: 'create_symlink:<br>$this➔icons'} --> RETURN3@{label: 'return'}
+                       chk53 -- Yes --> RETURN3
+
        end
 
        LINKER --> RETURN10@{label: 'return'}
