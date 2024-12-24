@@ -66,7 +66,7 @@ flowchart TB
             FUNC14 -- Yes --> FUNC15
 
             %% Ordner für Bilder
-            FUNC15{is_dir<br>**img**} -- No --> FUNC25([mkdir -p **img**]) -->  RETURN1@{label: 'return'}
+            FUNC15{is_dir<br>**img**} -- No --> FUNC25([mkdir -p **img**]) -->  RETURN1@{label: 'create label'}
             FUNC15 -- Yes --> RETURN1
        end
 
@@ -89,7 +89,7 @@ flowchart TB
             FUNC35 -- Yes --> FUNC36
             FUNC36{**installed?<br>tinymce**} -- No --> FUNC46@{label: '$this➔tinymce'} --> FUNC37
             FUNC36 -- Yes --> FUNC37
-            FUNC37{**installed?<br>tinymce**} -- No --> FUNC47@{label: '$this➔tinymce'} --> RETURN2@{label: 'return'}
+            FUNC37{**installed?<br>tinymce**} -- No --> FUNC47@{label: '$this➔tinymce'} --> RETURN2@{label: 'create links'}
             FUNC37 -- Yes --> RETURN2
        end 
 
